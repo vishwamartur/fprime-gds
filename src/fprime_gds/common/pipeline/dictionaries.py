@@ -9,19 +9,12 @@ class called "Dictionaries".
 
 from pathlib import Path
 
-
-# XML Loaders
-import fprime_gds.common.loaders.ch_xml_loader
-import fprime_gds.common.loaders.cmd_xml_loader
-import fprime_gds.common.loaders.event_xml_loader
-import fprime_gds.common.loaders.fw_type_json_loader
-import fprime_gds.common.loaders.pkt_json_loader
-import fprime_gds.common.loaders.pkt_xml_loader
-
 # JSON Loaders
 import fprime_gds.common.loaders.ch_json_loader
 import fprime_gds.common.loaders.cmd_json_loader
 import fprime_gds.common.loaders.event_json_loader
+import fprime_gds.common.loaders.fw_type_json_loader
+import fprime_gds.common.loaders.pkt_json_loader
 
 class Dictionaries:
     """
@@ -97,44 +90,11 @@ class Dictionaries:
                 == json_channel_loader.get_versions()
                 == json_event_loader.get_versions()
             ), "Version mismatch while loading"
-        # XML dictionaries
-        elif Path(dictionary).is_file():
-            # Events
-            event_loader = fprime_gds.common.loaders.event_xml_loader.EventXmlLoader()
-            self._event_id_dict = event_loader.get_id_dict(dictionary)
-            self._event_name_dict = event_loader.get_name_dict(dictionary)
-            self._versions = event_loader.get_versions()
-            # Commands
-            command_loader = fprime_gds.common.loaders.cmd_xml_loader.CmdXmlLoader()
-            self._command_id_dict = command_loader.get_id_dict(dictionary)
-            self._command_name_dict = command_loader.get_name_dict(dictionary)
-            assert (
-                self._versions == command_loader.get_versions()
-            ), "Version mismatch while loading"
-            # Channels
-            channel_loader = fprime_gds.common.loaders.ch_xml_loader.ChXmlLoader()
-            self._channel_id_dict = channel_loader.get_id_dict(dictionary)
-            self._channel_name_dict = channel_loader.get_name_dict(dictionary)
-            assert (
-                self._versions == channel_loader.get_versions()
-            ), "Version mismatch while loading"
-            # versions are camelCase to match the metadata field of the JSON dictionaries
-            self._metadata = {
-                "frameworkVersion": self._versions[0],
-                "projectVersion": self._versions[1],
-                "dictionary_type": "xml",
-            }
         else:
             msg = f"[ERROR] Dictionary '{dictionary}' does not exist."
             raise Exception(msg)
-        # Check for packet specification
-        if packet_spec is not None:
-            packet_loader = fprime_gds.common.loaders.pkt_xml_loader.PktXmlLoader()
-            self._packet_dict = packet_loader.get_id_dict(
-                packet_spec, self._channel_name_dict
-            )
-        # Otherwise use JSON dictionary to attempt automatic packet loading
-        elif self._metadata["dictionary_type"] == "json":
+        # Use JSON dictionary to attempt automatic packet loading
+        if self._metadata["dictionary_type"] == "json":
             packet_loader = fprime_gds.common.loaders.pkt_json_loader.PktJsonLoader(dictionary)
             if packet_set_name is None:
                 names = packet_loader.get_packet_set_names(None)

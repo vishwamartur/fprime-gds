@@ -29,6 +29,6 @@ class TestRunDeployment(unittest.TestCase):
 
         dictionary_dir = system_dir / "dict"
         dictionary_dir.mkdir(parents=True)
-        dictionary_file = dictionary_dir / "TestTopologyAppDictionary.xml"
+        dictionary_file = dictionary_dir / "TestTopologyDictionary.json"
         with dictionary_file.open(mode="w") as fake_dictionary:
             fake_dictionary.write("<test></test>")

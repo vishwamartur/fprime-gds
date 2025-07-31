@@ -72,7 +72,8 @@ class StandardPipeline:
         :param dictionary: dictionary path. Used to setup loading of dictionaries.
         :param file_store: uplink/downlink storage directory
         :param logging_prefix: logging prefix. Defaults to not logging at all.
-        :param packet_spec: location of packetized telemetry XML specification.
+        :param packet_spec: (LEGACY) location of packetized telemetry XML specification.
+        :param packet_set_name: name of the packet set to use in FPP packet specification
         """
         assert (
             dictionary is not None and Path(dictionary).is_file()

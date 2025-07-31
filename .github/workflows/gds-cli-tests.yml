@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: ${{ !contains(github.ref, 'devel') && !contains(github.ref, 'release/')}}
 
 env:
-  DICTIONARY: ./.github/resources/RefTopologyAppDictionary.xml
+  DICTIONARY: ./.github/resources/RefTopologyDictionary.json
 
 jobs:
   cli-tests:

@@ -276,7 +276,7 @@ def start_up(request):
             "fprime-gds",
             "-n",
             "--dictionary",
-            str(parent_path / "sample" / "dictionary.xml"),
+            str(parent_path / "sample" / "dictionary.json"),
             "--zmq-transport",
             f"ipc://{temp_dir}/fprime-test-in",
             f"ipc://{temp_dir}/fprime-test-out",

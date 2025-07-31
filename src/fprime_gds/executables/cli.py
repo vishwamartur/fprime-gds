@@ -965,7 +965,7 @@ class DictionaryParser(DetectionParser):
                     "default": None,
                     "required": False,
                     "type": str,
-                    "help": "Path to packet XML specification (should not be used if JSON packet definitions are used).",
+                    "help": "(LEGACY) Path to packet XML specification (should not be used if JSON packet definitions are used).",
                 },
                 ("--packet-set-name",): {
                     "dest": "packet_set_name",
@@ -1096,7 +1096,7 @@ class GdsParser(ParserBase):
     """
     Provides a parser for the following arguments:
 
-    - dictionary: path to dictionary, either a folder for py_dicts, or a file for XML dicts
+    - dictionary: path to dictionary JSON file
     - logs: path to logging path
     - config: configuration for GDS.
 

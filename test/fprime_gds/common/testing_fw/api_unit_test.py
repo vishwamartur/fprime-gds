@@ -76,7 +76,7 @@ class APITestCases(unittest.TestCase):
     def setUpClass(cls):
         cls.pipeline = UTPipeline()
         config = ConfigManager()
-        path = os.path.join(os.path.dirname(__file__), "./UnitTestDictionary.xml")
+        path = os.path.join(os.path.dirname(__file__), "./UnitTestDictionary.json")
         file_store = os.path.join(os.path.dirname(__file__), "./")
         cls.pipeline.setup(config, path, file_store)
         log_path = os.path.join(os.path.dirname(__file__), "./logs")
